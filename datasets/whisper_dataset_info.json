@@ -1,0 +1,43 @@
+{
+  "model_name": "OpenAI Whisper (whisper-large-v3 / whisper-1)",
+  "total_training_hours": 680000,
+  "architecture": "Encoder-Decoder Transformer Sequence-to-Sequence",
+  "acoustic_representation": "80-channel log-magnitude Mel spectrogram at 16kHz with 25ms window and 10ms hop size",
+  "dataset_breakdown": {
+    "english_speech_recognition": {
+      "hours": 438000,
+      "percentage": "65%",
+      "description": "Supervised English speech transcription across podcasts, web media, meetings, and interviews."
+    },
+    "multilingual_speech_recognition": {
+      "hours": 117000,
+      "percentage": "17%",
+      "languages_covered": 96,
+      "description": "Transcription across 96 diverse world languages."
+    },
+    "speech_to_english_translation": {
+      "hours": 125000,
+      "percentage": "18%",
+      "description": "Direct speech-to-English translation from foreign audio to English text without intermediate transcription."
+    }
+  },
+  "benchmark_meeting_datasets_used_for_eval": [
+    {
+      "name": "AMI Meeting Corpus",
+      "hours": 100,
+      "scenario": "Multi-party corporate design team meetings (remote control project)",
+      "acoustic_environment": "Multiple headset and distant microphone arrays (IHM, SDM, MDM)"
+    },
+    {
+      "name": "MeetingBank",
+      "hours": 1366,
+      "meetings_count": 6888,
+      "scenario": "City council committee sessions across 6 US municipal governments"
+    },
+    {
+      "name": "ICSI Meeting Corpus",
+      "hours": 72,
+      "scenario": "Natural discourse academic and research laboratory meetings"
+    }
+  ]
+}

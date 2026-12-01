@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meeting Summary & Action Tracker | FAIR-AI-06</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-100">
+                    <i class="fa-solid fa-brain text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="font-bold text-lg text-slate-900 leading-tight">MeetingMind AI</h1>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            B06 · FAIR-AI-06
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500">AI Meeting Summary & Action Tracker</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar & Settings -->
+            <div class="flex items-center space-x-3 sm:space-x-6">
+                <div class="hidden md:flex items-center space-x-4 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+                    <div>Meetings: <span id="stat-meetings" class="font-bold text-slate-900">0</span></div>
+                    <div class="h-3 w-px bg-slate-300"></div>
+                    <div>Active Actions: <span id="stat-actions" class="font-bold text-indigo-600">0</span></div>
+                    <div class="h-3 w-px bg-slate-300"></div>
+                    <div>Completed: <span id="stat-completed" class="font-bold text-emerald-600">0</span></div>
+                </div>
+
+                <button id="open-settings-btn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-sm">
+                    <i class="fa-solid fa-sliders text-indigo-600"></i>
+                    <span>AI Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100">
+            <nav class="flex space-x-8" aria-label="Tabs">
+                <button class="nav-tab active border-indigo-600 text-indigo-600 py-3 px-1 border-b-2 font-medium text-sm flex items-center space-x-2" data-target="tab-analyze">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>Analyze Meeting</span>
+                </button>
+                <button class="nav-tab border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-1 border-b-2 font-medium text-sm flex items-center space-x-2" data-target="tab-summary">
+                    <i class="fa-solid fa-file-waveform"></i>
+                    <span>Intelligence & Summary</span>
+                </button>
+                <button class="nav-tab border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-1 border-b-2 font-medium text-sm flex items-center space-x-2" data-target="tab-actions">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Action Tracker</span>
+                    <span id="tab-action-count" class="hidden ml-1.5 py-0.5 px-1.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">0</span>
+                </button>
+                <button class="nav-tab border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-1 border-b-2 font-medium text-sm flex items-center space-x-2" data-target="tab-history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Past Meetings</span>
+                </button>
+                <button class="nav-tab border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 py-3 px-1 border-b-2 font-medium text-sm flex items-center space-x-2" data-target="tab-datasets">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Datasets & Benchmark</span>
+                    <span class="py-0.5 px-1.5 rounded-full text-2xs font-bold bg-emerald-100 text-emerald-800">AMI / MeetingBank</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- ================= TAB 1: ANALYZE MEETING ================= -->
+        <section id="tab-analyze" class="tab-pane active space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Ingest Meeting Intelligence</h2>
+                        <p class="text-sm text-slate-500 mt-1">Upload an audio recording, speak into the mic, paste a transcript, or choose sample corpora.</p>
+                    </div>
+
+                    <!-- Input Mode Toggle Buttons -->
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200">
+                        <button type="button" class="input-mode-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition flex items-center space-x-1.5" data-mode="sample">
+                            <i class="fa-solid fa-folder-open text-indigo-500"></i>
+                            <span>Sample Meetings</span>
+                        </button>
+                        <button type="button" class="input-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition flex items-center space-x-1.5" data-mode="transcript">
+                            <i class="fa-solid fa-align-left text-slate-500"></i>
+                            <span>Text Transcript</span>
+                        </button>
+                        <button type="button" class="input-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition flex items-center space-x-1.5" data-mode="audio">
+                            <i class="fa-solid fa-file-audio text-slate-500"></i>
+                            <span>Upload Audio</span>
+                        </button>
+                        <button type="button" class="input-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition flex items-center space-x-1.5" data-mode="record">
+                            <i class="fa-solid fa-circle-dot text-rose-500"></i>
+                            <span>Record Mic</span>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="analyze-form" class="mt-6 space-y-6">
+                    <!-- Title & Duration Fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="meeting-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Meeting Title</label>
+                            <input type="text" id="meeting-title" name="title" placeholder="e.g. AMI Corpus: Remote Control Design Review" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm" required>
+                        </div>
+                        <div>
+                            <label for="meeting-duration" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Duration</label>
+                            <input type="text" id="meeting-duration" name="duration" placeholder="e.g. 25 mins" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm" value="25 mins">
+                        </div>
+                    </div>
+
+                    <!-- MODE 1: Sample Meetings (Default) -->
+                    <div id="mode-sample" class="input-mode-section">
+                        <label for="sample-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Sample Meeting Dataset</label>
+                        <select id="sample-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                            <option value="">-- Choose a standard meeting sample --</option>
+                        </select>
+                        <div id="sample-meta" class="mt-2 text-xs text-indigo-700 bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-100 flex items-center justify-between">
+                            <span><i class="fa-solid fa-circle-info mr-1"></i> Pre-loaded from the official <strong>AMI Meeting Corpus</strong> & engineering sprint archives.</span>
+                            <span id="sample-duration-badge" class="font-semibold text-indigo-900"></span>
+                        </div>
+                    </div>
+
+                    <!-- MODE 2: Text Transcript -->
+                    <div id="mode-transcript" class="input-mode-section hidden">
+                        <label for="transcript-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Meeting Transcript</label>
+                        <textarea id="transcript-input" name="transcript" rows="10" placeholder="Paste or type meeting dialogue here...&#10;Speaker 1: Let's finalize the budget by Friday.&#10;Speaker 2: I will prepare the financial sheet." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-mono leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- MODE 3: Audio File Upload -->
+                    <div id="mode-audio" class="input-mode-section hidden">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Upload Meeting Audio (MP3, WAV, M4A, OGG)</label>
+                        <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-indigo-400 rounded-2xl p-8 text-center cursor-pointer transition bg-slate-50/50">
+                            <input type="file" id="audio-file-input" name="audio" accept=".wav,.mp3,.m4a,.webm,.ogg" class="hidden">
+                            <div class="flex flex-col items-center justify-center space-y-2">
+                                <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <p class="text-sm font-semibold text-slate-700">Click to browse or drag & drop meeting audio</p>
+                                <p class="text-xs text-slate-400">Supported formats: WAV, MP3, M4A, WEBM, OGG (Max 50MB)</p>
+                                <div id="selected-audio-name" class="mt-2 text-xs font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODE 4: Live Microphone Recording -->
+                    <div id="mode-record" class="input-mode-section hidden">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Record Directly from Microphone</label>
+                        <div class="border border-slate-200 rounded-2xl p-6 bg-slate-50/60 text-center flex flex-col items-center space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <button type="button" id="record-btn" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-200 flex items-center justify-center text-xl transition transform active:scale-95">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </button>
+                                <div class="text-left">
+                                    <div id="record-status" class="text-sm font-bold text-slate-700">Microphone Ready</div>
+                                    <div id="record-timer" class="text-xs font-mono text-slate-500">00:00</div>
+                                </div>
+                            </div>
+                            <audio id="recorded-audio-playback" controls class="hidden w-full max-w-md mt-2"></audio>
+                            <p class="text-xs text-slate-400">Click the red microphone to start and stop recording. Audio will be transcribed with Whisper.</p>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label for="summary-style" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Summary Format</label>
+                            <select id="summary-style" name="summary_style" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                                <option value="concise">Concise Executive Summary</option>
+                                <option value="detailed">Comprehensive Detailed Breakdown</option>
+                                <option value="bullet">High-Impact Bulleted Highlights</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Active AI Engine</label>
+                            <div id="active-engine-badge" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-700 flex items-center justify-between">
+                                <span class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span id="active-engine-name">Gemini / Groq / Smart Fallback</span>
+                                </span>
+                                <span class="text-slate-400 text-2xs cursor-pointer hover:text-indigo-600" id="quick-settings-link">Configure</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit" id="submit-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-sm shadow-md shadow-indigo-200 flex items-center justify-center space-x-2 transition transform active:scale-98">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Generate Summary & Extract Actions</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Processing / Loading Overlay -->
+                <div id="analysis-loading" class="hidden mt-8 p-8 border border-indigo-100 rounded-2xl bg-indigo-50/40 text-center flex flex-col items-center justify-center space-y-3">
+                    <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+                    <div class="text-sm font-bold text-slate-800">Processing Meeting Intelligence...</div>
+                    <p class="text-xs text-slate-500 max-w-sm">Transcribing dialogue with Whisper, extracting decisions, and assigning structured action items with LLM JSON reasoning.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: INTELLIGENCE & SUMMARY ================= -->
+        <section id="tab-summary" class="tab-pane hidden space-y-6">
+            <!-- Empty state if no meeting selected yet -->
+            <div id="no-meeting-selected" class="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">No Meeting Intelligence Loaded</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-6">Analyze a meeting in the first tab or pick an existing one from meeting history to view generated insights.</p>
+                <button type="button" class="btn-jump-analyze px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-sm hover:bg-indigo-700 transition">
+                    Go to Analyze Meeting
+                </button>
+            </div>
+
+            <!-- Active Meeting Intelligence Content -->
+            <div id="meeting-details-container" class="hidden space-y-6">
+                <!-- Header Card with Metadata & Export -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2 text-xs text-slate-400 font-medium">
+                            <span id="view-meeting-date"><i class="fa-regular fa-calendar mr-1"></i> Today</span>
+                            <span>•</span>
+                            <span id="view-meeting-duration"><i class="fa-regular fa-clock mr-1"></i> 20 mins</span>
+                            <span>•</span>
+                            <span id="view-meeting-model" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold text-2xs">AI Model</span>
+                        </div>
+                        <h2 id="view-meeting-title" class="text-2xl font-extrabold text-slate-900 mt-1">Meeting Title</h2>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center space-x-2">
+                        <div class="relative inline-block text-left">
+                            <button id="export-dropdown-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition flex items-center space-x-2 shadow-sm">
+                                <i class="fa-solid fa-download text-indigo-600"></i>
+                                <span>Export Report</span>
+                                <i class="fa-solid fa-chevron-down text-2xs"></i>
+                            </button>
+                            <div id="export-menu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white shadow-lg border border-slate-200 py-1 z-50">
+                                <a href="#" class="export-opt block px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-format="md">
+                                    <i class="fa-brands fa-markdown mr-2 text-indigo-500"></i> Markdown Document (.md)
+                                </a>
+                                <a href="#" class="export-opt block px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-format="json">
+                                    <i class="fa-solid fa-code mr-2 text-emerald-500"></i> Structured JSON (.json)
+                                </a>
+                                <a href="#" class="export-opt block px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600" data-format="csv">
+                                    <i class="fa-solid fa-file-csv mr-2 text-amber-500"></i> Action Items (.csv)
+                                </a>
+                            </div>
+                        </div>
+
+                        <button id="jump-to-tracker-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition flex items-center space-x-1.5 shadow-sm">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>View Actions (<span id="view-actions-count">0</span>)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Two-Column Grid: Summary & Topics -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Executive Summary & Decisions (2 cols) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Executive Summary Card -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">
+                                        <i class="fa-solid fa-align-left"></i>
+                                    </div>
+                                    <h3 class="font-bold text-base text-slate-900">Executive Summary</h3>
+                                </div>
+                                <button id="copy-summary-btn" class="text-xs text-slate-400 hover:text-indigo-600 font-medium flex items-center space-x-1">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <div id="view-meeting-summary" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                            </div>
+                        </div>
+
+                        <!-- Key Decisions Card -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <div class="flex items-center space-x-2 mb-4 pb-3 border-b border-slate-100">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <h3 class="font-bold text-base text-slate-900">Key Decisions Made</h3>
+                            </div>
+                            <div id="view-meeting-decisions" class="space-y-2.5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Topics & Participants (1 col) -->
+                    <div class="space-y-6">
+                        <!-- Key Topics -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <h4 class="font-bold text-sm text-slate-900 mb-3 flex items-center space-x-2">
+                                <i class="fa-solid fa-tags text-indigo-500"></i>
+                                <span>Key Topics & Agenda</span>
+                            </h4>
+                            <div id="view-meeting-topics" class="flex flex-wrap gap-1.5">
+                            </div>
+                        </div>
+
+                        <!-- Identified Participants -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <h4 class="font-bold text-sm text-slate-900 mb-3 flex items-center space-x-2">
+                                <i class="fa-solid fa-users text-violet-500"></i>
+                                <span>Identified Attendees</span>
+                            </h4>
+                            <div id="view-meeting-participants" class="space-y-2">
+                            </div>
+                        </div>
+
+                        <!-- Raw Transcript Accordion -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <details class="group">
+                                <summary class="font-bold text-xs text-slate-700 cursor-pointer flex items-center justify-between list-none">
+                                    <span><i class="fa-solid fa-file-lines text-slate-400 mr-1.5"></i> View Raw Transcript</span>
+                                    <i class="fa-solid fa-chevron-down text-2xs text-slate-400 group-open:rotate-180 transition"></i>
+                                </summary>
+                                <div id="view-raw-transcript" class="mt-3 text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-xl border border-slate-200 max-h-60 overflow-y-auto whitespace-pre-line leading-relaxed">
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: ACTION TRACKER ================= -->
+        <section id="tab-actions" class="tab-pane hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <!-- Action Tracker Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Action Item Tracker</h2>
+                        <p class="text-sm text-slate-500 mt-1">Review, assign, prioritize, and track deliverables extracted from meetings.</p>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <button id="add-action-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-sm hover:bg-indigo-700 transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add New Task</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters & Controls Bar -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6">
+                    <!-- Status Filter Tabs -->
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-semibold">
+                        <button class="action-filter-status active px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition" data-status="">All</button>
+                        <button class="action-filter-status px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition" data-status="Pending">Pending</button>
+                        <button class="action-filter-status px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition" data-status="In Progress">In Progress</button>
+                        <button class="action-filter-status px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition" data-status="Completed">Completed</button>
+                    </div>
+
+                    <!-- Priority Filter & Search -->
+                    <div class="flex items-center space-x-3">
+                        <select id="action-filter-priority" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">All Priorities</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+                            <input type="text" id="action-search" placeholder="Search tasks or owners..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 w-48">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Items List -->
+                <div id="actions-list-container" class="mt-6 space-y-3">
+                    <!-- Dynamic Action Cards loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="no-actions-msg" class="hidden py-12 text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="text-sm font-semibold text-slate-700">No action items found</div>
+                    <p class="text-xs text-slate-400 mt-1">Try changing filters or add a new action item above.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: MEETING HISTORY ================= -->
+        <section id="tab-history" class="tab-pane hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Meeting Repository</h2>
+                        <p class="text-sm text-slate-500 mt-1">Archived meetings with stored transcripts, summaries, and action deliverables.</p>
+                    </div>
+                    <span id="history-count-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">0 Meetings</span>
+                </div>
+
+                <div id="meetings-history-list" class="mt-6 divide-y divide-slate-100">
+                    <!-- Dynamic Meeting Items -->
+                </div>
+
+                <div id="no-history-msg" class="hidden py-12 text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-folder-closed"></i>
+                    </div>
+                    <div class="text-sm font-semibold text-slate-700">No stored meetings yet</div>
+                    <p class="text-xs text-slate-400 mt-1">Analyze a meeting transcript to start building your meeting archive.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: DATASETS & BENCHMARK ================= -->
+        <section id="tab-datasets" class="tab-pane hidden space-y-6">
+            <!-- Header & Download Banner -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200">
+                                <i class="fa-solid fa-graduation-cap mr-1"></i> Academic Research Corpora
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1">Training Datasets & Evaluation Benchmarks</h2>
+                        <p class="text-sm text-slate-500 mt-1">Official datasets referenced in the syllabus: <strong>AMI Meeting Corpus</strong>, <strong>MeetingBank</strong>, and <strong>Whisper 680,000h</strong> pre-training data.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="/api/datasets/download/finetune" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition flex items-center space-x-1.5 shadow-sm">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Fine-Tuning Dataset (.jsonl)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Corpora Overview Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <!-- Card 1: AMI Meeting Corpus -->
+                    <div class="p-5 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 to-white hover:border-indigo-300 transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm font-bold">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </span>
+                            <span class="text-2xs font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">100 Hours</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-900">AMI Meeting Corpus</h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-3">287 multi-party design sessions building smart remotes. Contains human abstractive summaries, decisions, and action items with deadlines.</p>
+                        <div class="mt-4 pt-3 border-t border-indigo-100 flex items-center justify-between text-2xs text-indigo-700 font-semibold">
+                            <span>Syllabus Reference</span>
+                            <span>Multi-Modal Audio/Video</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: MeetingBank -->
+                    <div class="p-5 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50/50 to-white hover:border-violet-300 transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center text-sm font-bold">
+                                <i class="fa-solid fa-landmark"></i>
+                            </span>
+                            <span class="text-2xs font-bold px-2 py-0.5 rounded bg-violet-100 text-violet-800">6,888 Meetings</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-900">MeetingBank Corpus</h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-3">Municipal council sessions across 6 US cities. High-stakes public deliberations, civic resolutions, passed ordinances, and civic action directives.</p>
+                        <div class="mt-4 pt-3 border-t border-violet-100 flex items-center justify-between text-2xs text-violet-700 font-semibold">
+                            <span>Syllabus Reference</span>
+                            <span>1,366 Audio Hours</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: OpenAI Whisper -->
+                    <div class="p-5 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/50 to-white hover:border-emerald-300 transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">
+                                <i class="fa-solid fa-microphone"></i>
+                            </span>
+                            <span class="text-2xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">680,000 Hours</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-900">Whisper ASR Dataset</h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-3">OpenAI's web-scale acoustic corpus (438k hrs English, 117k hrs 96 languages, 125k hrs translation). Trained on 80-channel Mel spectrograms.</p>
+                        <div class="mt-4 pt-3 border-t border-emerald-100 flex items-center justify-between text-2xs text-emerald-700 font-semibold">
+                            <span>Speech AI Backbone</span>
+                            <span>Noise-Robust</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Benchmark Runner Section -->
+                <div class="mt-8 pt-8 border-t border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                                <i class="fa-solid fa-chart-column text-indigo-600"></i>
+                                <span>Live Quantitative Benchmark Evaluation</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Run evaluation against human ground truth to calculate <strong>ROUGE-1</strong>, <strong>ROUGE-2</strong>, <strong>ROUGE-L</strong>, and <strong>Action Item F1</strong>.</p>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <select id="benchmark-dataset-select" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-700 focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Loading benchmark datasets...</option>
+                            </select>
+
+                            <button type="button" id="run-benchmark-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition">
+                                <i class="fa-solid fa-play text-2xs"></i>
+                                <span>Run Benchmark</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Benchmark Running Spinner -->
+                    <div id="benchmark-loading" class="hidden p-6 rounded-2xl bg-slate-50 text-center flex flex-col items-center justify-center space-y-2 border border-slate-200">
+                        <div class="w-8 h-8 border-3 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+                        <div class="text-xs font-bold text-slate-700">Computing NLP Metrics (ROUGE & Action F1)...</div>
+                    </div>
+
+                    <!-- Metrics Scoreboard Display -->
+                    <div id="benchmark-metrics-display" class="hidden space-y-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <!-- ROUGE-1 -->
+                            <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 text-center">
+                                <div class="text-2xs font-bold uppercase tracking-wider text-indigo-600">ROUGE-1 (Unigrams)</div>
+                                <div id="score-rouge-1" class="text-2xl font-black text-indigo-900 mt-1">0%</div>
+                                <div id="score-rouge-1-sub" class="text-2xs text-slate-500 mt-0.5">P: 0% | R: 0%</div>
+                            </div>
+
+                            <!-- ROUGE-2 -->
+                            <div class="p-4 rounded-xl border border-violet-200 bg-violet-50/40 text-center">
+                                <div class="text-2xs font-bold uppercase tracking-wider text-violet-600">ROUGE-2 (Bigrams)</div>
+                                <div id="score-rouge-2" class="text-2xl font-black text-violet-900 mt-1">0%</div>
+                                <div id="score-rouge-2-sub" class="text-2xs text-slate-500 mt-0.5">P: 0% | R: 0%</div>
+                            </div>
+
+                            <!-- ROUGE-L -->
+                            <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/40 text-center">
+                                <div class="text-2xs font-bold uppercase tracking-wider text-sky-600">ROUGE-L (Sentence Structure)</div>
+                                <div id="score-rouge-l" class="text-2xl font-black text-sky-900 mt-1">0%</div>
+                                <div id="score-rouge-l-sub" class="text-2xs text-slate-500 mt-0.5">P: 0% | R: 0%</div>
+                            </div>
+
+                            <!-- Action Items F1 -->
+                            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 text-center">
+                                <div class="text-2xs font-bold uppercase tracking-wider text-emerald-600">Action Item Extraction F1</div>
+                                <div id="score-action-f1" class="text-2xl font-black text-emerald-900 mt-1">0%</div>
+                                <div id="score-action-sub" class="text-2xs text-slate-500 mt-0.5">P: 0% | R: 0%</div>
+                            </div>
+                        </div>
+
+                        <!-- Side-by-Side Comparison: Human Ground Truth vs Model Output -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                            <!-- Left: Human Ground Truth -->
+                            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4">
+                                <div class="flex items-center space-x-2 pb-2 border-b border-slate-200">
+                                    <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">
+                                        <i class="fa-solid fa-user-check"></i>
+                                    </span>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider text-slate-800">Human Expert Ground Truth</h4>
+                                </div>
+
+                                <div>
+                                    <div class="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1">Ground Truth Summary</div>
+                                    <p id="benchmark-gt-summary" class="text-xs text-slate-700 leading-relaxed font-sans"></p>
+                                </div>
+
+                                <div>
+                                    <div class="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1">Human-Annotated Decisions</div>
+                                    <div id="benchmark-gt-decisions" class="space-y-1.5 text-xs text-slate-700"></div>
+                                </div>
+
+                                <div>
+                                    <div class="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1">Human-Annotated Action Deliverables</div>
+                                    <div id="benchmark-gt-actions" class="space-y-1.5 text-xs text-slate-700"></div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Model Generated Prediction -->
+                            <div class="p-5 rounded-2xl border border-indigo-200 bg-indigo-50/30 space-y-4">
+                                <div class="flex items-center justify-between pb-2 border-b border-indigo-100">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                                            <i class="fa-solid fa-robot"></i>
+                                        </span>
+                                        <h4 class="font-bold text-xs uppercase tracking-wider text-indigo-950">AI Model Output</h4>
+                                    </div>
+                                    <span id="benchmark-tested-model" class="text-2xs font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Model Name</span>
+                                </div>
+
+                                <div>
+                                    <div class="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1">Generated Executive Summary</div>
+                                    <p id="benchmark-pred-summary" class="text-xs text-slate-700 leading-relaxed font-sans"></p>
+                                </div>
+
+                                <div>
+                                    <div class="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1">Extracted Decisions</div>
+                                    <div id="benchmark-pred-decisions" class="space-y-1.5 text-xs text-slate-700"></div>
+                                </div>
+
+                                <div>
+                                    <div class="text-2xs font-bold uppercase tracking-wider text-slate-400 mb-1">Extracted Action Deliverables</div>
+                                    <div id="benchmark-pred-actions" class="space-y-1.5 text-xs text-slate-700"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal: Settings & API Configuration -->
+    <div id="settings-modal" class="modal-overlay hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-sliders text-indigo-600"></i>
+                    <h3 class="font-bold text-base text-slate-900">AI Provider Settings</h3>
+                </div>
+                <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Preferred AI Provider</label>
+                    <select id="setting-provider" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 text-xs">
+                        <option value="gemini">Google Gemini (Free tier recommended)</option>
+                        <option value="groq">Groq (Ultra-fast Llama 3.3 & Whisper STT)</option>
+                        <option value="openai">OpenAI (GPT-4o mini & Whisper)</option>
+                        <option value="demo">Smart Offline Demo Mode (No API key needed)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Custom API Key</label>
+                    <input type="password" id="setting-api-key" placeholder="Paste your API key here (saved locally)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500">
+                    <p class="text-2xs text-slate-400 mt-1">If blank, server environment variables or Smart Offline Mode will be used automatically.</p>
+                </div>
+
+                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-100 space-y-1">
+                    <div class="font-bold text-indigo-900">💡 Free API Keys for Project Viva:</div>
+                    <p class="text-indigo-800">
+                        • <strong>Google Gemini:</strong> Get free key at <a href="https://aistudio.google.com/" target="_blank" class="underline font-semibold">aistudio.google.com</a><br>
+                        • <strong>Groq:</strong> Get free Whisper & Llama key at <a href="https://console.groq.com/" target="_blank" class="underline font-semibold">console.groq.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100">
+                <button type="button" class="close-modal-btn px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">Cancel</button>
+                <button type="button" id="save-settings-btn" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs hover:bg-indigo-700">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Action Item -->
+    <div id="action-modal" class="modal-overlay hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-pen-to-square text-indigo-600"></i>
+                    <h3 id="action-modal-title" class="font-bold text-base text-slate-900">Add Action Item</h3>
+                </div>
+                <button type="button" class="close-modal-btn text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="action-form" class="space-y-4 text-xs">
+                <input type="hidden" id="modal-action-id" value="">
+                <input type="hidden" id="modal-meeting-id" value="">
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Task Deliverable</label>
+                    <textarea id="modal-action-task" rows="2.5" placeholder="e.g. Prepare CAD models for matte polymer casing" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Assignee / Owner</label>
+                        <input type="text" id="modal-action-assignee" placeholder="e.g. Sarah" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Deadline / Due Date</label>
+                        <input type="text" id="modal-action-due" placeholder="e.g. Friday 5 PM" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Priority</label>
+                        <select id="modal-action-priority" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-indigo-500">
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Status</label>
+                        <select id="modal-action-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-indigo-500">
+                            <option value="Pending" selected>Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+                    <button type="button" class="close-modal-btn px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs hover:bg-indigo-700">Save Action</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+            <div>
+                Final Year Project: <strong>AI Meeting Summary & Action Tracker</strong> · Course: Generative AI & Speech AI
+            </div>
+            <div class="mt-2 sm:mt-0 flex items-center space-x-3">
+                <span>Whisper STT</span>
+                <span>•</span>
+                <span>LLM Structured Extraction</span>
+                <span>•</span>
+                <span>Docker Ready</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

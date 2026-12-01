@@ -1,0 +1,70 @@
+[
+  {
+    "dataset_id": "AMI-ES2002a",
+    "corpus": "AMI Meeting Corpus",
+    "meeting_title": "Project Kick-off & Remote Control Design Phase 1",
+    "meeting_type": "Design Team Meeting",
+    "duration": "24 mins",
+    "speakers": ["Project Manager", "Industrial Designer (Sarah)", "Marketing Lead (David)", "Lead Engineer (Alex)"],
+    "transcript": "Project Manager: Good morning team. Today our goal is to finalize the design specifications and material choices for our new smart television remote control. Let's start with industrial design.\n\nIndustrial Designer (Sarah): Thanks. Based on the user surveys, 78% of users complain about remote controls slipping off couches. I recommend using rubberized grip edges with curved contours and titanium-finish plastic for the top casing.\n\nMarketing Lead (David): I agree with the rubberized grip, but titanium-finish might push production costs beyond our $12 retail target. Can we consider curved matte polymer instead?\n\nIndustrial Designer (Sarah): Matte polymer works well too. It reduces fingerprint smudges and saves approximately $1.50 per unit.\n\nProject Manager: Great decision. Let's lock in matte polymer with rubberized side grips as the primary material.\n\nLead Engineer (Alex): What about the battery compartment? We debated rechargeable lithium-ion versus standard AAA batteries. Lithium-ion adds USB-C charging, which modern consumers expect.\n\nMarketing Lead (David): USB-C is a major selling point. Let's definitely go with rechargeable lithium-ion.\n\nProject Manager: Agreed. Alex, can you prepare the electrical schematic for the USB-C charging circuit by this Friday?\n\nLead Engineer (Alex): Yes, I'll have the schematic and thermal test report ready by Friday afternoon.\n\nProject Manager: Sarah, please update the 3D CAD models to reflect the matte polymer texture and new dimensions by next Tuesday.\n\nIndustrial Designer (Sarah): Will do. I'll share the CAD files on our shared drive.\n\nProject Manager: David, could you calculate the updated unit cost margin with the supplier by next Monday?\n\nMarketing Lead (David): Absolutely. I'll sync with our manufacturing partner in Shenzhen and bring the updated cost table.\n\nProject Manager: Perfect. Let's wrap up and reconvene next Wednesday for the tooling review.",
+    "ground_truth": {
+      "summary": "The project manager and remote control design team discussed industrial design materials, casing finishes, and power components. After reviewing user feedback regarding remote handling, the team selected matte polymer with rubberized side grips to balance ergonomics and cost constraints. The team also agreed on a rechargeable lithium-ion battery with USB-C connectivity. Assignments were delegated to Alex for charging schematics, Sarah for updated 3D CAD models, and David for revised supplier cost projections.",
+      "key_topics": ["Ergonomic Grip Design", "Material Selection (Matte Polymer)", "Rechargeable Power (USB-C)", "Supplier Cost Modeling"],
+      "decisions": [
+        "Use matte polymer with rubberized grip edges for the remote casing to reduce unit costs while improving grip.",
+        "Incorporate a rechargeable lithium-ion battery with USB-C charging instead of disposable AAA batteries."
+      ],
+      "action_items": [
+        {
+          "task": "Prepare electrical schematic and thermal test report for USB-C charging circuit",
+          "assignee": "Lead Engineer (Alex)",
+          "due_date": "Friday afternoon",
+          "priority": "High"
+        },
+        {
+          "task": "Update 3D CAD models with matte polymer texture and dimensions",
+          "assignee": "Industrial Designer (Sarah)",
+          "due_date": "Next Tuesday",
+          "priority": "Medium"
+        },
+        {
+          "task": "Calculate updated unit cost margin with Shenzhen manufacturing supplier",
+          "assignee": "Marketing Lead (David)",
+          "due_date": "Next Monday",
+          "priority": "Medium"
+        }
+      ]
+    }
+  },
+  {
+    "dataset_id": "AMI-ES2002b",
+    "corpus": "AMI Meeting Corpus",
+    "meeting_title": "Interface Prototyping & Button Layout Evaluation",
+    "meeting_type": "Interface Evaluation Meeting",
+    "duration": "28 mins",
+    "speakers": ["Project Manager", "User Interface Designer (Emma)", "Industrial Designer (Sarah)", "Marketing Lead (David)"],
+    "transcript": "Project Manager: Welcome back everyone. Today we are examining the button layout and tactile feedback for the prototype.\n\nUser Interface Designer (Emma): We tested three distinct prototypes. Users overwhelmingly preferred a simplified 12-button core layout with dedicated streaming service buttons. Excessive buttons caused navigation confusion.\n\nMarketing Lead (David): Streaming partners Netflix and Spotify have offered co-marketing funds if we include dedicated branded shortcut keys.\n\nIndustrial Designer (Sarah): Dedicated buttons require silicone membrane switches with 0.8mm travel distance to prevent accidental pocket actuation.\n\nProject Manager: Excellent. Decision is made: we adopt the 12-button streamlined layout with two programmable partner shortcut keys.\n\nProject Manager: Emma, can you finalize the button icon vector graphics and contrast specifications by Thursday?\n\nUser Interface Designer (Emma): Yes, I will deliver the complete iconography kit by Thursday 4 PM.\n\nProject Manager: Sarah, could you order the rapid-prototyping silicone switch samples from the vendor before Friday?\n\nIndustrial Designer (Sarah): I'll place the sample order by Thursday morning.",
+    "ground_truth": {
+      "summary": "The interface design team evaluated button layouts and tactile feedback for the new remote control prototype. Usability test results supported a minimalist 12-button arrangement with dedicated streaming shortcut buttons. The team decided to implement silicone membrane switches with 0.8mm travel. Emma was tasked with completing vector iconography by Thursday, and Sarah will order switch samples from the rapid prototyping vendor.",
+      "key_topics": ["Usability Testing", "Simplified 12-Button Layout", "Tactile Switch Mechanics", "Streaming Partner Integration"],
+      "decisions": [
+        "Adopt simplified 12-button minimalist layout with two programmable streaming partner keys.",
+        "Use silicone membrane switches with 0.8mm actuation travel."
+      ],
+      "action_items": [
+        {
+          "task": "Finalize button icon vector graphics and contrast specifications",
+          "assignee": "User Interface Designer (Emma)",
+          "due_date": "Thursday 4 PM",
+          "priority": "Medium"
+        },
+        {
+          "task": "Order rapid-prototyping silicone switch samples from vendor",
+          "assignee": "Industrial Designer (Sarah)",
+          "due_date": "Thursday morning",
+          "priority": "High"
+        }
+      ]
+    }
+  }
+]

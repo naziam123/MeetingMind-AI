@@ -1,0 +1,69 @@
+[
+  {
+    "dataset_id": "MeetingBank-Denver-2022-04",
+    "corpus": "MeetingBank",
+    "meeting_title": "City Council: Municipal Clean Energy & Fleet Electrification",
+    "meeting_type": "Public Committee Hearing",
+    "duration": "35 mins",
+    "speakers": ["Council President (Henderson)", "Sustainability Director (Miller)", "Public Works Chief (Ramirez)", "Budget Analyst (Wong)"],
+    "transcript": "Council President (Henderson): The Public Works and Sustainability Committee is now in session. Today's primary agenda is Resolution 402: Municipal Fleet Electrification.\n\nSustainability Director (Miller): Thank you Council members. Transitioning 150 municipal light-duty utility vehicles to zero-emission battery electric vehicles will eliminate 420 metric tons of carbon dioxide annually. Federal grant matching will cover 45% of upfront procurement costs if we file before November 15th.\n\nBudget Analyst (Wong): With the federal grant matching, the capital outlay is $2.8 million over two fiscal years, offset by an estimated $410,000 annual reduction in fuel and maintenance expenses.\n\nPublic Works Chief (Ramirez): We surveyed existing depot yards. We will require 32 dual-port Level 2 charging stations and 4 DC Fast Chargers across East Central and South depots to support overnight charging.\n\nCouncil President (Henderson): All members in favor of approving Resolution 402 for the $2.8 million fleet transition please vote 'Aye'. The Ayes have it; Resolution 402 is officially approved.\n\nCouncil President (Henderson): Director Miller, please draft and submit the final Federal Clean Fleets grant application by next Thursday.\n\nSustainability Director (Miller): Yes Council President, I will finalize the environmental impact assessment and submit the grant dossier by next Thursday 5 PM.\n\nCouncil President (Henderson): Chief Ramirez, could you initiate the RFP for the depot EV charging infrastructure procurement by November 3rd?\n\nPublic Works Chief (Ramirez): The technical specification draft is nearly complete. I will release the public RFP on November 3rd.\n\nCouncil President (Henderson): Mr. Wong, please provide the revised municipal debt service amortization schedule to the City Treasurer before next Monday.\n\nBudget Analyst (Wong): I will transmit the amortization table to the Treasurer by Monday noon.",
+    "ground_truth": {
+      "summary": "The Denver City Council Public Works and Sustainability Committee reviewed and unanimously approved Resolution 402 for a $2.8 million municipal fleet electrification initiative. Under the plan, 150 light-duty vehicles will transition to electric power, supported by federal grant funding covering 45% of procurement. Public Works confirmed that 32 Level 2 chargers and 4 DC Fast Chargers will be deployed at municipal depots. Action items were assigned to Miller for grant submission, Ramirez for charging RFP issuance, and Wong for debt schedule transmission.",
+      "key_topics": ["Resolution 402 Approval", "Fleet Electrification", "Federal Grant Matching", "EV Charging Depot Infrastructure"],
+      "decisions": [
+        "Unanimously passed Resolution 402 approving $2.8M capital outlay for 150 electric municipal fleet vehicles.",
+        "Authorized installation of 32 dual-port Level 2 chargers and 4 DC Fast Chargers across municipal depots."
+      ],
+      "action_items": [
+        {
+          "task": "Submit final Federal Clean Fleets grant application package",
+          "assignee": "Sustainability Director (Miller)",
+          "due_date": "Next Thursday 5 PM",
+          "priority": "High"
+        },
+        {
+          "task": "Release public RFP for municipal depot EV charging infrastructure",
+          "assignee": "Public Works Chief (Ramirez)",
+          "due_date": "November 3rd",
+          "priority": "High"
+        },
+        {
+          "task": "Transmit revised municipal debt service amortization schedule to City Treasurer",
+          "assignee": "Budget Analyst (Wong)",
+          "due_date": "Monday noon",
+          "priority": "Medium"
+        }
+      ]
+    }
+  },
+  {
+    "dataset_id": "MeetingBank-Seattle-2023-09",
+    "corpus": "MeetingBank",
+    "meeting_title": "Urban Planning Committee: Affordable Housing Zone Amendment",
+    "meeting_type": "Planning Commission Session",
+    "duration": "30 mins",
+    "speakers": ["Committee Chair (Vance)", "Urban Planner (Chen)", "Housing Advocate (Jordan)", "Zoning Director (Kovacs)"],
+    "transcript": "Committee Chair (Vance): Good afternoon. We are reviewing Proposed Ordinance 118 regarding transit-oriented zoning density for multi-family affordable housing units within a half-mile of light rail stations.\n\nUrban Planner (Chen): Increasing floor area ratio from 2.5 to 4.0 in commercial residential transit corridors enables private developers to build an estimated 1,200 additional income-restricted units without requiring municipal bond financing.\n\nZoning Director (Kovacs): We have revised setbacks to preserve tree canopy coverage at 35% on perimeter parcels, resolving the earlier environmental preservation concerns.\n\nHousing Advocate (Jordan): We strongly endorse this amendment. Rapid transit accessibility is the single largest determinant of economic mobility for working families.\n\nCommittee Chair (Vance): With the tree preservation amendment included, Ordinance 118 is approved by the committee for full city council floor vote.\n\nCommittee Chair (Vance): Director Kovacs, please publish the revised zoning boundary maps and setback guidelines on the city planning portal by Wednesday.\n\nZoning Director (Kovacs): I will upload the updated GIS boundary shapefiles and public notice by Wednesday afternoon.\n\nCommittee Chair (Vance): Planner Chen, can you prepare the fiscal impact brief for the City Council floor hearing by Friday morning?\n\nUrban Planner (Chen): Yes, the report will be delivered to council members on Friday by 10 AM.",
+    "ground_truth": {
+      "summary": "The Urban Planning Committee evaluated Proposed Ordinance 118, which increases the floor area ratio from 2.5 to 4.0 along transit corridors to stimulate the construction of 1,200 affordable housing units. The committee approved the ordinance alongside amendments guaranteeing a 35% perimeter tree canopy preservation. Kovacs was assigned to publish the revised GIS zoning maps by Wednesday, and Chen will present the fiscal impact report by Friday morning.",
+      "key_topics": ["Ordinance 118", "Transit-Oriented Affordable Housing", "Zoning Floor Area Ratio (FAR)", "Perimeter Tree Canopy Preservation"],
+      "decisions": [
+        "Approved Ordinance 118 increasing floor area ratio to 4.0 in transit corridors with 35% tree canopy preservation requirement."
+      ],
+      "action_items": [
+        {
+          "task": "Publish revised GIS zoning boundary maps and setback guidelines on city planning portal",
+          "assignee": "Zoning Director (Kovacs)",
+          "due_date": "Wednesday afternoon",
+          "priority": "Medium"
+        },
+        {
+          "task": "Prepare fiscal impact brief for City Council floor hearing",
+          "assignee": "Urban Planner (Chen)",
+          "due_date": "Friday 10 AM",
+          "priority": "High"
+        }
+      ]
+    }
+  }
+]
