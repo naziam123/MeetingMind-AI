@@ -1,6 +1,5 @@
 # MeetingMind AI — AI Meeting Summary & Action Tracker
-
-**Project Code:** `B06 — FAIR-AI-06`  
+ 
 **Stack:** Python · Flask REST API · SQLite · Whisper STT · Gemini / Groq / OpenAI · Tailwind CSS · Docker
 
 MeetingMind AI converts meeting audio recordings, live microphone streams, or raw transcripts into structured executive summaries, key topics, consensus decisions, and trackable action items with assignees, due dates, and priority levels.
